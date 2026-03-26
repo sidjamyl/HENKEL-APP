@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+
+\definecolor{HenkelPrimary}{HTML}{EC1B23}
+\definecolor{HenkelPrimaryDark}{HTML}{B51218}
+\definecolor{HenkelSurface}{HTML}{FFF5F5}
+\definecolor{HenkelSurfaceAlt}{HTML}{FFFFFF}
+\definecolor{HenkelBorder}{HTML}{F4C8CA}
+\definecolor{HenkelInk}{HTML}{2B2B2B}
+\definecolor{HenkelSoftGrey}{HTML}{F7F7F7}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=HenkelPrimaryDark,
+  urlcolor=HenkelPrimaryDark,
+  citecolor=HenkelPrimaryDark,
+  pdftitle={Guide utilisateur Henkel App},
+  pdfauthor={Henkel},
+  pdfsubject={Guide utilisateur pour les équipes formation}
+}
+
+\titleformat{\section}
+  {\Large\bfseries\color{HenkelInk}}
+  {\thesection}{0.75em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{HenkelPrimary}}
+  {\thesubsection}{0.75em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{HenkelPrimaryDark}}
+  {\thesubsubsection}{0.75em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{HenkelInk}{Guide utilisateur Henkel App}}
+\fancyhead[R]{\textcolor{HenkelPrimaryDark}{Équipes formation}}
+\fancyfoot[L]{\textcolor{HenkelPrimaryDark}{Henkel}}
+\fancyfoot[R]{\textcolor{HenkelPrimaryDark}{Page \thepage/\pageref{LastPage}}}
+\setlength{\headheight}{14pt}
+
+\newtcolorbox{notebox}{
+  colback=HenkelSurface,
+  colframe=HenkelPrimary,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\newtcolorbox{focusbox}{
+  colback=HenkelSoftGrey,
+  colframe=HenkelBorder,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\newcommand{\guideversion}{1.0}
+\newcommand{\guidedate}{26 mars 2026}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \pagecolor{HenkelSurface}
+  \centering
+  \vspace*{2cm}
+  {\Huge\bfseries\color{HenkelPrimary} HENKEL\par}
+  \vspace{0.4cm}
+  {\Large\color{HenkelInk} Passeport de formations\par}
+  \vspace{2cm}
+  {\Huge\bfseries\color{HenkelInk} Guide utilisateur\par}
+  \vspace{0.35cm}
+  {\LARGE\bfseries\color{HenkelPrimaryDark} Henkel App - Gestion des formations\par}
+  \vspace{0.7cm}
+  {\Large\color{HenkelInk} Manuel opérationnel à destination des équipes formation\par}
+  \vfill
+
+  \begin{tcolorbox}[colback=white,colframe=HenkelBorder,width=0.84\textwidth,arc=2mm]
+  \centering
+  \textbf{Objet du document}\par
+  Ce guide présente le fonctionnement de l'application Henkel dédiée à la gestion
+  des formations, des sessions, des inscriptions et du passeport de formations.
+  Il s'adresse aux utilisatrices et utilisateurs qui administrent ces informations au quotidien.
+  \end{tcolorbox}
+
+  \vfill
+  {\large\textbf{Version :} \guideversion\par}
+  {\large\textbf{Date :} \guidedate\par}
+  \vspace{0.5cm}
+  {\large\textbf{Organisation :} Henkel\par}
+\end{titlepage}
+
+\nopagecolor
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+
+\section{Objet du guide}
+
+Ce guide a pour objectif de permettre à une équipe formation de comprendre l'application,
+de se repérer dans les menus et d'administrer les données de formation avec une méthode claire.
+
+Henkel App couvre l'ensemble du cycle de formation :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item la gestion des employés ;
+  \item la gestion des postes et des mobilités ;
+  \item la gestion du catalogue de formations ;
+  \item la planification des sessions ;
+  \item le suivi des inscriptions ;
+  \item la validation des formations ;
+  \item la gestion des supports et attestations ;
+  \item la consultation du passeport de formations ;
+  \item le pilotage via budget, bilan annuel et exports.
+\end{itemize}
+
+\begin{notebox}
+\textbf{À retenir.} L'application relie les informations RH, le catalogue, les sessions,
+les validations et les documents pour produire un passeport de formations lisible et structuré.
+\end{notebox}
+
+\section{Identité visuelle Henkel}
+
+\subsection{Direction générale}
+
+L'interface Henkel s'appuie sur une identité sobre, directe et professionnelle :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item une dominante rouge pour les repères clés ;
+  \item des fonds clairs pour garder une excellente lisibilité ;
+  \item une hiérarchie simple entre informations, actions et états ;
+  \item un rendu homogène entre les écrans d'administration et le passeport.
+\end{itemize}
+
+\subsection{Palette principale}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.8cm} X}
+\toprule
+\textbf{Couleur} & \textbf{Code} & \textbf{Rôle} & \textbf{Usage recommandé} \\
+\midrule
+\rowcolor{HenkelSurface} Rouge principal & \texttt{\#EC1B23} & Repère principal & Titres, boutons principaux, éléments d'action \\
+\rowcolor{HenkelSurface} Rouge foncé & \texttt{\#B51218} & Accent fort & Variantes d'accent, survols, mises en avant \\
+\rowcolor{HenkelSoftGrey} Blanc & \texttt{\#FFFFFF} & Fond principal & Cartes, zones de lecture, espaces de respiration \\
+\rowcolor{HenkelSoftGrey} Rouge clair & \texttt{\#FFF5F5} & Fond secondaire & Blocs d'information, zones d'accompagnement \\
+\rowcolor{white} Bordure claire & \texttt{\#F4C8CA} & Structure & Bordures, séparations, encarts \\
+\rowcolor{white} Encre & \texttt{\#2B2B2B} & Texte & Titres, contenus, libellés structurants \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Vue d'ensemble de l'application}
+
+\subsection{Finalité}
+
+Henkel App permet de suivre le parcours de formation d'un employé depuis son poste actuel,
+ses mobilités et ses formations assignées jusqu'à la restitution dans son passeport.
+
+\subsection{Profils d'utilisation}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} X}
+\toprule
+\textbf{Profil} & \textbf{Usage principal} \\
+\midrule
+Administrateur & Gère l'ensemble du référentiel, les sessions, les inscriptions, les documents, les partenaires, le budget et les exports. \\
+Manager & Suit ses collaborateurs, consulte les formations et valide certaines compétences selon son périmètre. \\
+Employé & Consulte son passeport, son parcours de formation, ses documents et ses inscriptions éligibles. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Connexion et accès}
+
+\subsection{Connexion}
+
+Depuis l'écran de connexion, l'utilisateur saisit son adresse e-mail et son mot de passe.
+L'application propose aussi :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item l'affichage ou le masquage du mot de passe ;
+  \item l'option \textbf{Se souvenir de moi} ;
+  \item l'accès au parcours de réinitialisation du mot de passe.
+\end{itemize}
+
+\subsection{Choix du rôle}
+
+Quand un utilisateur possède plusieurs contextes d'accès, l'application affiche une étape
+de sélection du rôle actif.
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Le rôle \textbf{Employé} ouvre le passeport.
+  \item Les rôles \textbf{Administrateur} et \textbf{Manager} ouvrent le tableau de bord.
+\end{itemize}
+
+\section{Navigation générale}
+
+Le menu d'administration s'organise autour des rubriques suivantes :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Tableau de bord}
+  \item \textbf{Employés}
+  \item \textbf{Formations}
+  \item \textbf{Postes}
+  \item \textbf{Partenaires}
+  \item \textbf{Budget}
+  \item \textbf{Sessions}
+\end{itemize}
+
+\section{Tableau de bord}
+
+Le tableau de bord propose une vue synthétique de l'activité :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item statistiques globales ;
+  \item bilan annuel ;
+  \item indicateurs de suivi ;
+  \item accès aux exports.
+\end{itemize}
+
+\section{Gestion des employés}
+
+La rubrique \textbf{Employés} regroupe les fiches individuelles et toutes les informations
+qui alimentent ensuite les parcours de formation.
+
+\subsection{Fonctions principales}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item créer un employé ;
+  \item modifier une fiche ;
+  \item importer des employés depuis Excel ;
+  \item consulter la fiche détaillée ;
+  \item suivre les mobilités ;
+  \item consulter les sessions ;
+  \item gérer les formations assignées ;
+  \item gérer les attestations ;
+  \item gérer les sous-comptes si besoin.
+\end{itemize}
+
+\section{Postes et mobilités}
+
+Les postes structurent la logique des formations ciblées. Les mobilités relient le poste occupé,
+les formations attendues et l'organisation du passeport.
+
+\begin{focusbox}
+\textbf{Bonne pratique.} Avant d'assigner une formation, vérifier que la mobilité actuelle de l'employé est bien renseignée.
+\end{focusbox}
+
+\section{Catalogue de formations}
+
+Le catalogue définit les formations de référence qui pourront ensuite :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item être assignées directement à un employé ;
+  \item servir de base à la création de sessions ;
+  \item être associées à des postes spécifiques ;
+  \item alimenter le passeport de formations.
+\end{itemize}
+
+\section{Sessions de formation}
+
+La session est la réalisation concrète d'une formation dans le temps.
+Elle précise :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item la formation associée ;
+  \item les dates ;
+  \item la période d'inscription ;
+  \item le quota ;
+  \item le lieu ;
+  \item le siège ;
+  \item le formateur ;
+  \item le partenaire ;
+  \item le budget pédagogique ;
+  \item les supports de formation.
+\end{itemize}
+
+\section{Inscriptions, séances et présences}
+
+\subsection{Inscriptions}
+
+Une inscription peut provenir d'une demande d'employé ou d'une action de gestion réalisée depuis la fiche session.
+
+\subsection{Séances}
+
+Une session peut être découpée en plusieurs séances afin de représenter plus finement le déroulement de la formation.
+
+\subsection{Présences}
+
+La présence est suivie par employé et par séance pour faciliter la lecture opérationnelle et le reporting.
+
+\section{Formations assignées et validation}
+
+Une formation assignée est l'enregistrement durable d'une formation rattachée à un employé et à sa mobilité.
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Elle peut venir d'une assignation manuelle.
+  \item Elle peut aussi venir d'une inscription validée puis convertie depuis une session.
+\end{itemize}
+
+Les statuts de progression permettent de suivre l'avancement jusqu'à la complétion et la validation.
+
+\section{Supports et attestations}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm} X X}
+\toprule
+\textbf{Type de document} & \textbf{Où il est rattaché} & \textbf{Usage} \\
+\midrule
+Support de session & À la session & Fournit le contenu pédagogique ou documentaire de la formation \\
+Attestation de formation & À la formation assignée & Matérialise la preuve individuelle de réalisation ou de validation \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Passeport de formations}
+
+Le passeport est la vue de référence côté employé. Il présente le parcours professionnel
+et de formation dans un format éditorial plus lisible qu'un écran d'administration.
+
+\subsection{Contenu typique}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item page de couverture ;
+  \item page d'identité ;
+  \item formations obligatoires ;
+  \item poste actuel ;
+  \item postes précédents ;
+  \item supports et attestations associés.
+\end{itemize}
+
+\section{Partenaires, budget et bilan annuel}
+
+\subsection{Partenaires}
+
+La rubrique \textbf{Partenaires} centralise les organismes liés aux formations et aux sessions.
+
+\subsection{Budget}
+
+La rubrique \textbf{Budget} permet de suivre :
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item le budget annuel prévu ;
+  \item le budget pédagogique des sessions ;
+  \item les coûts logistiques associés aux inscriptions.
+\end{itemize}
+
+\subsection{Bilan annuel}
+
+Le bilan annuel consolide l'activité de formation d'une année donnée et facilite la préparation des synthèses.
+
+\section{Exports et reporting}
+
+L'application permet de générer un registre de formation au format Excel pour le suivi administratif et documentaire.
+
+\section{Procédures types}
+
+\subsection{Procédure 1 : créer une session}
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Ouvrir le module \textbf{Sessions}.
+  \item Créer une nouvelle session ou modifier une session existante.
+  \item Sélectionner la formation concernée.
+  \item Renseigner les dates, le quota, le lieu, le siège et les autres champs utiles.
+  \item Ajouter les supports nécessaires.
+  \item Enregistrer.
+\end{enumerate}
+
+\subsection{Procédure 2 : suivre une inscription}
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Ouvrir la session concernée.
+  \item Accéder à la gestion des inscriptions.
+  \item Sélectionner le collaborateur concerné.
+  \item Valider l'inscription selon le processus interne.
+  \item Ajouter les informations logistiques utiles si besoin.
+  \item Convertir l'inscription en formation assignée lorsque cela s'applique.
+\end{enumerate}
+
+\subsection{Procédure 3 : consulter le passeport}
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Identifier l'employé concerné.
+  \item Ouvrir son passeport.
+  \item Parcourir les sections.
+  \item Consulter les formations, supports et attestations associés.
+\end{enumerate}
+
+\section{Glossaire simplifié}
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+  \item[Employé] Personne suivie dans l'application et disposant d'un passeport de formations.
+  \item[Poste] Fonction exercée par l'employé.
+  \item[Mobilité] Période pendant laquelle l'employé occupe un poste donné.
+  \item[Formation] Élément du catalogue.
+  \item[Session] Réalisation planifiée d'une formation.
+  \item[Inscription] Rattachement d'un employé à une session.
+  \item[Formation assignée] Formation rattachée durablement à un employé et à sa mobilité.
+  \item[Support] Document pédagogique lié à une session.
+  \item[Attestation] Document individuel lié à une formation assignée.
+  \item[Passeport] Vue employé qui rassemble l'historique professionnel et de formation.
+\end{description}
+
+\section{Conclusion}
+
+Henkel App s'appuie sur une chaîne simple :
+\textbf{employé -> mobilité -> formation -> session -> inscription -> validation -> documents -> passeport}.
+
+Pour une équipe formation, la qualité du résultat repose sur une saisie claire,
+une organisation structurée des sessions et une restitution soignée dans le passeport.
+
+\begin{notebox}
+\textbf{Message final.} En suivant cette logique de parcours, l'application devient un outil lisible,
+utile et facile à exploiter au quotidien.
+\end{notebox}
+
+\end{document}
